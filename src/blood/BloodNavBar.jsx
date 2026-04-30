@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Link, Route, Routes, useNavigate } from 'react-router-dom'
-import BloodRegistration from './BloodRegistration'
+
 import BloodAviability from './BloodAviability'
 import BloodRequest from './BloodRequest'
 import {
@@ -18,6 +18,8 @@ import BloodProfile from './BloodBankProfile'
 import BloodBankDashboard from './BloodBankDashboard'
 import FeedbackForm from './FeedbackForm'
 import { motion } from 'framer-motion'
+import BloodRegistration from './BloodRegistration';
+
 import {
   Favorite,
   Bloodtype,
@@ -161,7 +163,7 @@ export default function BloodNavBar() {
           >
             {[
               { path: "/bloodbankdashboard", label: "Home" },
-              { path: "/bloodregistrartion", label: "Donor Register" },
+              { path: "/bloodregistration", label: "Donor Register" },
               { path: "/organaviaviablity", label: "Donor Records" },
               { path: "/BloodRequest", label: "Blood Request" },
               { path: "/bloodbankprofile", label: "Profile" },
@@ -244,10 +246,10 @@ export default function BloodNavBar() {
         }}
       >
         <Routes>
-          <Route
-            path="/bloodregistrartion"
-            element={<BloodRegistration baseUrl={import.meta.env.VITE_API_URL} />}
-          />
+         <Route
+          path="/bloodregistration"
+          element={<BloodRegistration baseUrl={import.meta.env.VITE_API_URL} />}
+        />
           <Route
             path="/organaviaviablity"
             element={<BloodAviability baseUrl={import.meta.env.VITE_API_URL} />}
@@ -269,6 +271,9 @@ export default function BloodNavBar() {
             path="/bloodbankfeedback"
             element={<FeedbackForm baseUrl={import.meta.env.VITE_API_URL} />}
           />
+
+          
+
         </Routes>
       </Box>
     </Box>
